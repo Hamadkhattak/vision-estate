@@ -9,7 +9,10 @@ import {
 import OAuth from '../components/OAuth';
 
 export default function SignIn() {
-  const [formData, setFormData] = useState({});
+  const [formData, setFormData] = useState({
+    email: 'demo@visionestate.com',
+    password: 'demo1234',
+  });
   const { loading, error } = useSelector((state) => state.user);
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -51,6 +54,7 @@ export default function SignIn() {
           placeholder='email'
           className='border p-3 rounded-lg'
           id='email'
+          value={formData.email || ''}
           onChange={handleChange}
         />
         <input
@@ -58,6 +62,7 @@ export default function SignIn() {
           placeholder='password'
           className='border p-3 rounded-lg'
           id='password'
+          value={formData.password || ''}
           onChange={handleChange}
         />
 
